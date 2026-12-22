@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Engineer Journey — Learning Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#121a2e;--line:#293652;--text:#eef3ff;--muted:#a6b3cc;--accent:#7c9cff;--green:#55d6a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1a2a50,transparent 35%),var(--bg);color:var(--text);font:15px/1.6 system-ui,sans-serif}.wrap{max-width:1100px;margin:auto;padding:32px 20px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:14px 0}h1{font-size:clamp(30px,5vw,48px);line-height:1.1}h2{margin-top:0}.muted{color:var(--muted)}.green{color:var(--green)}.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.stat{background:#0e172a;border:1px solid var(--line);padding:14px;border-radius:12px}.stat b{display:block;font-size:24px}.phase{border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}.phase summary{cursor:pointer;padding:14px;background:#18233b;font-weight:700}.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;padding:12px}.day{background:#0c1527;border:1px solid #24324c;padding:10px;border-radius:9px}.day label{display:flex;gap:8px}.day input{accent-color:var(--green)}.done{text-decoration:line-through;opacity:.6}a{color:#a8bcff}button{background:#1b2945;color:var(--text);border:1px solid var(--line);padding:9px 12px;border-radius:8px;cursor:pointer}input[type=search]{width:100%;padding:11px;border-radius:8px;background:#0d1629;color:white;border:1px solid var(--line)}.bar{height:9px;background:#26334d;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--green));width:0}@media(max-width:600px){.wrap{padding:18px 12px}}
+</style></head><body><main class="wrap">
+<div class="muted">PERSONAL LEARNING PROJECT · 39 WEEKS</div><h1>Build skills. <span class="green">Ship real AI.</span></h1>
+<p class="muted">A practical roadmap for an intermediate developer with basic Python, studying two hours a day. Track lessons, build portfolio projects and measure your progress.</p>
+<section class="card"><div class="stats"><div class="stat"><b>39</b>Weeks</div><div class="stat"><b>2h</b>Per study day</div><div class="stat"><b id="count">0</b>Tasks completed</div></div><h2 id="pct">0% completed</h2><div class="bar"><span id="bar"></span></div><p id="status" class="muted">Start with Week 1, Day 1.</p><button onclick="exportProgress()">Export progress</button><button onclick="resetProgress()">Reset progress</button></section>
+<section class="card"><h2>39-week learning roadmap</h2><input id="search" type="search" placeholder="Search topics…" oninput="filter(this.value)"><div id="roadmap"></div></section>
+<section class="card"><h2>Portfolio projects</h2><div class="grid">
+<article><h3>1. ML prediction</h3><p class="muted">Weeks 9–14 · Python, Pandas, Scikit-learn. Train a reproducible classifier or regression model with metrics and error analysis.</p></article>
+<article><h3>2. Deep learning classifier</h3><p class="muted">Weeks 15–19 · PyTorch. Train an image or text classifier and compare transfer learning.</p></article>
+<article><h3>3. Document AI assistant</h3><p class="muted">Weeks 20–26 · LLM APIs, embeddings, vector search and RAG with citations.</p></article>
+<article><h3>4. Safe AI agent</h3><p class="muted">Weeks 27–38 · LangGraph, MCP, FastAPI and Docker. Add approved tools, permissions, audit logs and evaluation.</p></article>
+</div></section>
+<section class="card"><h2>Free learning resources</h2><ul>
+<li><a href="https://docs.python.org/3/tutorial/">Python tutorial</a> · <a href="https://cs50.harvard.edu/python/">Harvard CS50P</a></li>
+<li><a href="https://www.kaggle.com/learn">Kaggle Learn</a> · <a href="https://developers.google.com/machine-learning/crash-course">Google ML Crash Course</a></li>
+<li><a href="https://scikit-learn.org/stable/tutorial/index.html">Scikit-learn</a> · <a href="https://pytorch.org/tutorials/">PyTorch tutorials</a></li>
+<li><a href="https://huggingface.co/learn">Hugging Face Learn</a> · <a href="https://platform.openai.com/docs/overview">OpenAI API docs</a></li>
+<li><a href="https://modelcontextprotocol.io/">MCP documentation</a> · <a href="https://fastapi.tiangolo.com/">FastAPI</a> · <a href="https://docs.docker.com/get-started/">Docker</a></li>
+</ul></section>
+<footer class="muted">Progress is saved in this browser on this device. Export a backup regularly.</footer></main>
+<script>
+const phases=[
+["Phase 1 · Python & developer foundations",[
+["Week 1 · Python fundamentals","Variables, data types and strings","Lists, tuples and sets","Dictionaries and loops","Conditions and functions","Function arguments and modules","Mini-project: command-line expense tracker"],
+["Week 2 · Python beyond basics","OOP and classes","Exceptions and debugging","Files, JSON and CSV","Virtual environments and pip","Type hints and clean code","Mini-project: reusable Python package"],
+["Week 3 · APIs and databases","HTTP and REST basics","Requests and API clients","SQL fundamentals","PostgreSQL CRUD","Connect Python to PostgreSQL","Mini-project: API-backed application"],
+["Week 4 · Developer workflow","Git fundamentals","GitHub branches and pull requests","Testing with pytest","Logging and environment variables","FastAPI basics","Build and document a tested API"]]],
+["Phase 2 · Data and mathematics",[
+["Week 5 · NumPy and Pandas","Arrays and vectorisation","DataFrames and Series","Load and inspect datasets","Clean missing and duplicate data","Group, join and aggregate","Mini-project: data cleaning notebook"],
+["Week 6 · Visualisation and statistics","Matplotlib fundamentals","Exploratory data analysis","Mean, median and variance","Probability and distributions","Correlation and sampling","Present an EDA report"],
+["Week 7 · Linear algebra and calculus","Vectors and matrices","Matrix multiplication","Dot products and projections","Derivatives and gradients","Gradient descent intuition","Implement simple gradient descent"],
+["Week 8 · Data preparation","Feature types and encoding","Scaling and normalisation","Train/validation/test splits","Data leakage and pipelines","Build a preprocessing pipeline","Review a complete dataset"]]],
+["Phase 3 · Machine learning",[
+["Week 9 · ML foundations","Supervised vs unsupervised learning","Regression workflow","Linear regression","Loss functions and metrics","Regularisation","Train a regression baseline"],
+["Week 10 · Classification","Logistic regression","Decision trees","Random forests","Precision, recall and F1","ROC and confusion matrix","Build a classification baseline"],
+["Week 11 · Model improvement","Cross-validation","Hyperparameter search","Feature engineering","Class imbalance","Error analysis","Compare candidate models"],
+["Week 12 · Unsupervised learning","K-means clustering","Choosing cluster counts","PCA intuition","Dimensionality reduction","Anomaly detection","Build a clustering notebook"],
+["Week 13 · ML engineering","Scikit-learn pipelines","Save and load models","Reproducibility and seeds","Experiment tracking basics","Model evaluation report","Package model inference"],
+["Week 14 · ML project","Define prediction problem","Prepare public dataset","Train baseline model","Tune and evaluate","Analyse errors and limitations","Publish project with README"]]],
+["Phase 4 · Deep learning",[
+["Week 15 · Neural network basics","Perceptrons and layers","Activation functions","Forward propagation","Backpropagation intuition","Optimisers and learning rates","Build a tiny neural network"],
+["Week 16 · PyTorch","Tensors and operations","Datasets and DataLoaders","Build a model with nn.Module","Loss and optimiser","Training and validation loops","Train a small classifier"],
+["Week 17 · Computer vision","Image tensors and transforms","CNN building blocks","Convolution and pooling","Regularisation and augmentation","Transfer learning","Train an image classifier"],
+["Week 18 · NLP foundations","Tokenisation","Text preprocessing","Embeddings","Sequence models overview","Attention intuition","Build a text classifier"],
+["Week 19 · Deep learning project","Choose a public dataset","Create data pipeline","Train baseline network","Improve and evaluate","Document architecture","Publish trained model and report"]]],
+["Phase 5 · Generative AI and LLMs",[
+["Week 20 · LLM fundamentals","Tokens and context windows","Transformer architecture overview","Self-attention intuition","Pretraining and instruction tuning","Inference and sampling","Explain LLM trade-offs"],
+["Week 21 · LLM APIs","API requests and responses","Prompt structure","System and user messages","Structured outputs","Streaming responses","Build a small LLM app"],
+["Week 22 · Prompt engineering","Clear task instructions","Few-shot prompting","Output constraints","Prompt testing","Hallucination handling","Create prompt evaluation set"],
+["Week 23 · Embeddings and vector search","Embedding concepts","Generate embeddings","Similarity search","Vector database basics","Chunking strategies","Build semantic search"],
+["Week 24 · RAG fundamentals","RAG architecture","Document ingestion","Retrieval and ranking","Grounded generation","Citations and source display","Build a basic RAG app"],
+["Week 25 · RAG evaluation","Retrieval precision and recall","Answer quality evaluation","Build test questions","Improve chunking","Reranking overview","Compare RAG configurations"],
+["Week 26 · GenAI project","Select public documents","Build ingestion pipeline","Implement RAG API","Add citations and UI","Evaluate failure cases","Publish document assistant"]]],
+["Phase 6 · Agents and tool use",[
+["Week 27 · Agent fundamentals","Workflows vs agents","Tool calling concepts","Define safe tool schemas","State and memory concepts","Human approval patterns","Build a two-tool assistant"],
+["Week 28 · Agent frameworks","LangChain overview","LangGraph state graphs","Nodes and edges","Conditional routing","Retries and checkpoints","Build a controlled workflow"],
+["Week 29 · MCP and integrations","MCP architecture","Tools and resources","Build a simple MCP server","Connect an MCP client","Permission boundaries","Document an MCP integration"],
+["Week 30 · Agent reliability","Tool validation","Prompt injection risks","Least-privilege design","Audit logging","Evaluation and test cases","Test safe agent behaviour"]]],
+["Phase 7 · Production AI engineering",[
+["Week 31 · Backend engineering","FastAPI project structure","Pydantic validation","Authentication basics","Async API patterns","Database persistence","Build production-style endpoints"],
+["Week 32 · Deployment","Docker fundamentals","Containerise an API","Environment configuration","Deploy a small service","Secrets management","Deploy a working demo"],
+["Week 33 · Frontend integration","Call backend from frontend","Loading and error states","Streaming UI patterns","File upload handling","Accessibility basics","Connect AI backend and UI"],
+["Week 34 · Data and operations","Background jobs","Caching basics","Rate limiting","Logging and monitoring","CI/CD basics","Publish a working demo"],
+["Week 35 · Production quality","LLM evaluation and regression tests","Latency and token cost","Security and privacy","Observability and tracing","Performance optimisation","Production-readiness review"]]],
+["Phase 8 · Portfolio and interviews",[
+["Week 36 · Final project design","Choose a bounded problem","Write requirements and metrics","Design architecture and data flow","Prepare dataset and evaluation set","Build backend foundation","Implement end-to-end path"],
+["Week 37 · Final project engineering","Implement retrieval or inference","Add agent tools if justified","Add permissions and safety checks","Write unit and integration tests","Evaluate quality and failures","Fix highest-impact issues"],
+["Week 38 · Deploy and present","Deploy frontend and backend","Configure safe environment variables","Add monitoring and error reporting","Write README and setup guide","Capture demo screenshots","Publish portfolio case study"],
+["Week 39 · Interview readiness","Python coding practice","ML fundamentals and evaluation","Deep learning and transformers","RAG, agents and system design","Mock interview and feedback","Resume, GitHub cleanup and job plan"]]]
+];
+const progress=JSON.parse(localStorage.getItem("aiJourneyProgress")||"{}");
+const root=document.getElementById("roadmap");
+function render(){root.innerHTML="";let total=0,done=0;phases.forEach((p,pi)=>{let det=document.createElement("details");det.className="phase";if(pi===0)det.open=true;let sum=document.createElement("summary");sum.textContent=p[0];det.append(sum);let days=document.createElement("div");days.className="days";p[1].forEach((w,wi)=>{let head=document.createElement("h3");head.style.gridColumn="1/-1";head.textContent=w[0];days.append(head);w.slice(1).forEach((task,di)=>{let k=pi+"-"+wi+"-"+di;total++;if(progress[k])done++;let box=document.createElement("div");box.className="day";box.innerHTML='<label><input type="checkbox" '+(progress[k]?"checked":"")+'><span class="'+(progress[k]?"done":"")+'">Day '+(di+1)+': '+task+'</span></label>';box.querySelector("input").onchange=e=>{if(e.target.checked)progress[k]=true;else delete progress[k];localStorage.setItem("aiJourneyProgress",JSON.stringify(progress));render()};days.append(box)})});det.append(days);root.append(det)});let pct=Math.round(done/total*100);document.getElementById("count").textContent=done;document.getElementById("pct").textContent=pct+"% completed";document.getElementById("bar").style.width=pct+"%";document.getElementById("status").textContent=done+" of "+total+" study tasks completed."}
+function filter(q){q=q.toLowerCase();document.querySelectorAll(".day").forEach(d=>d.style.display=d.textContent.toLowerCase().includes(q)?"":"none")}
+function exportProgress(){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify({exportedAt:new Date().toISOString(),progress},null,2)],{type:"application/json"}));a.href=u;a.download="ai-engineer-progress.json";a.click();URL.revokeObjectURL(u)}
+function resetProgress(){if(confirm("Reset all completed tasks?")){localStorage.removeItem("aiJourneyProgress");location.reload()}}
+render();
+</script></body></html>
